@@ -1,0 +1,57 @@
+﻿ID,Título,Entorno,Precondición,Pasos,Datos,Resultado esperado,Resultado obtenido,Estado
+1,Login con User y Passwd valido,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+El usuario standard_user existe y está activo.
+","1.Abrir https://www.saucedemo.com
+2.Ingresar el usuario indicado en Datos.
+3.Ingresar la contraseña indicada en Datos.
+4.Hacer clic en “Login”.",Usuario: standard_user / Contraseña: secret_sauce,Ingreso a la pagina,Ingreso a la pagina,Pass
+2,Login con User y Passwd invalido,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+El usuario standard_user existe y está activo.
+","1.Abrir https://www.saucedemo.com
+2.Ingresar el usuario indicado en Datos.
+3.Ingresar la contraseña indicada en Datos.
+4.Hacer clic en “Login”.",Usuario: standard_user / Contraseña: HolaPepe,Mensaje de Error en User y Passwd,Mensaje de Error en User y Passwd,Pass
+3,Login con User Bloqueado,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+El usuario locked_out_user existe y está bloqueado.
+","1.Abrir https://www.saucedemo.com
+2.Ingresar el usuario indicado en Datos.
+3.Ingresar la contraseña indicada en Datos.
+4.Hacer clic en “Login”.",Usuario: locked_out_user / Contraseña: secret_sauce,Mensaje de que el User se encuantra Bloqueado,Mensaje de que el User se encuantra Bloqueado,Pass
+4,Login con User Vacio,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+
+","1.Abrir https://www.saucedemo.com
+2.Dejar el usuario vacio.
+3.Ingresar la contraseña indicada en Datos.
+4.Hacer clic en “Login”.",Contraseña: secret_sauce,Mensaje de que el User es requerido,Mensaje de que el User es requerido,Pass
+5,Login con Passwd Vacia,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+
+","1.Abrir https://www.saucedemo.com
+2.Ingresar el usuario indicado en Datos.
+3.Dejar vacio el campo de Passwd.
+4.Hacer clic en “Login”.",Usuario: standard_user,Mensaje de que la Passwd es requerida,Mensaje de que la Passwd es requerida,Pass
+6,Login con User Inexistente,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+El usuario prueba_QA_1 no existe.
+","1.Abrir https://www.saucedemo.com
+2.Ingresar el usuario indicado en Datos.
+3.Ingresar la contraseña indicada en Datos.
+4.Hacer clic en “Login”.",Usuario: prueba_QA_1 / Contraseña: secret_sauce,Mensaje de Error en User y Passwd,Mensaje de Error en User y Passwd,Pass
+7,User con mayúscula al inicio,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+El usuario standard_user existe y está activo.
+","1.Abrir https://www.saucedemo.com
+2.Ingresar el usuario indicado en Datos.
+3.Ingresar la contraseña indicada en Datos.
+4.Hacer clic en “Login”.",Usuario: Standard_user / Contraseña: secret_sauce,Mensaje de Error en User y Passwd,Mensaje de Error en User y Passwd,Pass
+8,User con caracteres especiales o código HTML,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+
+","1.Abrir https://www.saucedemo.com
+2.Ingresar el usuario indicado en Datos.
+3.Ingresar la contraseña indicada en Datos.
+4.Hacer clic en “Login”.",Usuario: ' OR '1'='1/ Contraseña: secret_sauce,Mensaje de Error en User y Passwd,Mensaje de Error en User y Passwd,Pass
+9,Espacio antes del usuario,Web - Windows 11 - Chrome V155.0.8059.85,"Estar en la página de login de saucedemo, sin sesión iniciada.
+El usuario standard_user existe y está activo.
+","1.Abrir https://www.saucedemo.com
+2.Ingresar el usuario indicado en Datos.
+3.Ingresar la contraseña indicada en Datos.
+4.Hacer clic en “Login”.","Usuario: "" standard_user"" / Contraseña: secret_sauce",Mensaje de Error en User y Passwd,Mensaje de Error en User y Passwd,Pass
+10,Acceder a la tienda desde la URL sin loguearse,Web - Windows 11 - Chrome V155.0.8059.85,No haber iniciado sesión,"Ingresar en
+https://www.saucedemo.com/inventory.html",https://www.saucedemo.com/inventory.html,Mensaje de que podra acceder a esa direccion cuando se encuentre logueado,Mensaje de que podra acceder a esa direccion cuando se encuentre logueado,Pass

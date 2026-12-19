@@ -1,0 +1,64 @@
+﻿ID,Título,Entorno,Precondición,Pasos,Datos,Resultado esperado,Resultado obtenido,Estado,Severidad,Prioridad,"Informacion
+Adicional",Evidencia
+BUG-01,"En el checkout, el campo Last Name modifica el campo First Name al escribir",Web - Windows 11 - Chrome V155.0.8059.85,"Usuario problem_user con sesión iniciada.
+Carrito vacío (Reset App State).","1. Hacer clic en ""Add to cart"" del producto ""Sauce Labs Backpack"".
+2. Hacer clic en el ícono del carrito (arriba a la derecha).
+3. Hacer clic en ""Checkout"".
+4. Escribir ""Jane"" en First Name.
+5. Escribir ""Doe"" en Last Name, letra por letra.
+6. Escribir ""X5000"" en Zip/Postal Code.
+7. Hacer clic en ""Continue"".","Username: problem_user
+Password: secret_sauce
+First Name: Jane
+Last Name: Doe
+Zip/Postal Code: X5000",Cada campo conserva lo que se escribe en él: “Jane” queda en First Name y “Doe” en Last Name. Al hacer clic en “Continue” se abre la pantalla de resumen (Checkout: Overview).,"Al escribir “Doe” en Last Name letra por letra, cada letra reemplaza todo el contenido de First Name. Al terminar, First Name contiene solo “e” (la última letra escrita) y Last Name queda vacío.",Nuevo,Crítica,Highest,"Si “Doe” se pega completo en Last Name, el texto se muestra completo en First Name. Cada modificación posterior vuelve a reemplazar el contenido.
+Con standard_user: El formulario se completa correctamente y se llega a la pantalla Checkout: Overview.
+Orden inverso (Last Name primero): Ocurre lo mismo: lo escrito en Last Name aparece en First Name.
+Workaround: Se probó completar en orden inverso y pegar el texto; en ambos casos el campo Last Name sigue sin conservar su valor.
+Posible causa: el campo Last Name está vinculado al campo First Name (hipótesis, a confirmar por el desarrollador).",
+BUG-02,"Al agregar al carrito desde el detalle de ""Sauce Labs Fleece Jacket"" (ITEM NOT FOUND), el ícono suma 1 pero el carrito aparece vacío",Web - Windows 11 - Chrome V155.0.8059.85,"Usuario problem_user con sesión iniciada.
+Carrito vacío (Reset App State).","1. En la página de productos, hacer clic en ""Sauce Labs Fleece Jacket"".
+2. Hacer clic en ""Add to cart"".
+3. Hacer clic en el ícono del carrito (arriba a la derecha).","Username: problem_user
+Password: secret_sauce
+https://www.saucedemo.com/inventory-item.html?id=6","Se abre el detalle de Sauce Labs Fleece Jacket. Al agregarlo, el ícono muestra 1 y el producto aparece en “Your Cart”.","Se abre el detalle del id=6 con el mensaje “ITEM NOT FOUND”. Al agregarlo, el ícono muestra “1”, pero “Your Cart” no lista ningún producto.",Nuevo,Alta,High,"El producto id=6 muestra “ITEM NOT FOUND” y precio “$√-1” (ver BUG-07).
+Ver también BUG-08: el enlace de Fleece Jacket abre el detalle de otro producto.
+Con standard_user: el detalle de Fleece Jacket se muestra correctamente y el producto aparece en el carrito.
+Con el carrito sin productos visibles, “Checkout” permite continuar.",
+BUG-03,El botón “Remove” no quita el producto agregado desde la página de productos,Web - Windows 11 - Chrome V155.0.8059.85,"Usuario problem_user con sesión iniciada.
+Carrito vacío (Reset App State). Estar en la página de productos.","1. Hacer clic en ""Add to cart"" del producto ""Sauce Labs Backpack"".
+2. Verificar que el botón cambió a ""Remove"".
+3. Hacer clic en el botón ""Remove"".","Username: problem_user
+Password: secret_sauce
+","El botón vuelve a ""Add to cart"" y el ícono del carrito se oculta.","El botón sigue diciendo ""Remove"" y el ícono del carrito sigue en 1.",Nuevo,Alta,High,"Después de un período de inactividad (aprox. 5 minutos) sin interactuar con la página, “Add to cart” y “Remove” funcionan correctamente con todos los productos. Reproducido 2 de 2 intentos. Hipótesis: el comportamiento defectuoso depende del estado de la sesión (a confirmar por el desarrollador).
+Los productos que presentan esta falla son: ""Sauce Labs Backpack - Sauce Labs Bike Light - Sauce Labs Onesie"".
+Relacionado con BUG-04.",
+BUG-04,El botón “Add to cart” no funciona en algunos productos,Web - Windows 11 - Chrome V155.0.8059.85,"Usuario problem_user con sesión iniciada.
+Carrito vacío (Reset App State). Estar en la página de productos.","1. Hacer clic en ""Add to cart"" del producto ""Sauce Labs Bolt T-Shirt"".
+2. Verificar el botón y el ícono del carrito.","Username: problem_user
+Password: secret_sauce
+","El producto se agrega al carrito, el botón ""Add to cart"" se vuelve ""Remove"" y el ícono del carrito muestra 1.","El producto no se agrega al carrito, el botón sigue diciendo ""Add to cart"" y el ícono del carrito no cambia.",Nuevo,Alta,High,"Los productos que presentan esta falla son: ""Sauce Labs Bolt T-Shirt - Sauce Labs Fleece Jacket - Test.allTheThings() T-Shirt (Red)"".
+Con standard_user: el producto se agrega correctamente al carrito y el botón se vuelve ""Remove"".
+Después de un período de inactividad (aprox. 5 minutos) sin interactuar con la página, “Add to cart” funciona con todos los productos (ver BUG-03).
+Relacionado con BUG-03.",
+BUG-05,El carrito de un usuario se muestra en la sesión de otro usuario después de cerrar sesión,Web - Windows 11 - Chrome V155.0.8059.85,"Carrito vacío (Reset App State).
+Estar en la página de login, sin sesión iniciada.","1. Ingresar con la cuenta standard_user.
+2. Verificar que el carrito esté vacío.
+3. Hacer clic en ""Add to cart"" del producto ""Sauce Labs Backpack"".
+4. Hacer clic en el menú (ícono de tres rayas, arriba a la izquierda).
+5. Hacer clic en ""Logout"".
+6. Ingresar con la cuenta problem_user.
+7. Hacer clic en el ícono del carrito y verificar su contenido.","Username: standard_user
+Password: secret_sauce
+
+
+Username: problem_user
+Password: secret_sauce
+",El carrito de problem_user está vacío.,El carrito de problem_user muestra los mismos productos que se agregaron con standard_user (Sauce Labs Backpack).,Nuevo,Crítica,High,"Esto sucede con los usuarios: standard_user, locked_out_user, problem_user, performance_glitch_user, error_user y visual_user.
+Posible causa: el carrito se guarda en el navegador y no por usuario (hipótesis, a confirmar por el desarrollador).",
+BUG-06,No se puede ingresar al detalle de ningún producto en las vistas Dynamic Catalog,Web - Windows 11 - Chrome V155.0.8059.85,,,,,,Nuevo,,,,
+BUG-07,"El detalle del producto id=6 muestra “ITEM NOT FOUND” y precio “$√-1”, pero permite agregarlo al carrito",Web - Windows 11 - Chrome V155.0.8059.85,,,,,,Nuevo,,,,
+BUG-08,Varios productos abren el detalle de otro producto,Web - Windows 11 - Chrome V155.0.8059.85,,,,,,Nuevo,,,,
+BUG-09,Todos los productos muestran la misma imagen de un perro en lugar de su foto correspondiente,Web - Windows 11 - Chrome V155.0.8059.85,,,,,,Nuevo,,,,
+BUG-10,Dynamic Catalog (lazy load): el scroll infinito repite los productos al llegar al final,Web - Windows 11 - Chrome V155.0.8059.85,,,,,,Nuevo,,,,
+BUG-11,Dynamic Catalog (spinner): el carrusel salta al siguiente producto cada pocos segundos aunque el usuario interactúe,Web - Windows 11 - Chrome V155.0.8059.85,,,,,,Nuevo,,,,
